@@ -1,0 +1,312 @@
+
+:root{--compact-home-art:url("../assets/ad4cd3638ad2e2388042abc5b8d1d51e53b0c5d61b9e2acf618bde4d3c6aba14.webp");}
+:root {
+  /* 1920 기준 목표 높이(뷰포트 폭에 따라 아래 clamp 로 자연 축소) */
+  --compact-home-h: clamp(150px, 10.8vw, 225px);
+  --compact-topic-h: clamp(150px, 10vw, 210px);
+  /* 오른쪽 사진 영역: 화면 폭의 55~60% */
+  --compact-photo-width: 57%;
+  --compact-caption-pad: clamp(16px, 2.2vw, 30px);
+}
+
+#home-view > .home-banner,
+#browse-shell .hero.hero-compact {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: auto / minmax(0, 45%) minmax(0, 55%);
+  align-items: center;
+  min-height: var(--compact-h);
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: hidden;
+  background: #111215;
+}
+
+#home-view > .home-banner {
+  --compact-h: var(--compact-home-h);
+}
+
+#browse-shell .hero.hero-compact {
+  --compact-h: var(--compact-topic-h);
+}
+
+/* ---- 사진 레이어: 오른쪽 영역(55~60%), 무자르기 contain, 영역 안 가운데 ---- */
+#home-view > .home-banner::before,
+#browse-shell .hero.hero-compact .hero-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  grid-area: auto;
+  width: var(--compact-photo-width);
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+
+#home-view > .home-banner::before {
+  content: "";
+  /* 760px+ 공통: 사진을 박스 오른쪽 끝에 정렬 + contain(무자르기). 비율/높이 유지.
+     (모바일 ≤759px 는 아래 미디어쿼리에서 위/아래 배치로 덮어씀) */
+  background: var(--compact-home-art) right center / contain no-repeat;
+}
+
+/* 760px+ 홈 배너: 사진 레이어 폭을 '사진 실폭(높이*3:1)'에 맞추고, 실제 왼쪽
+   가장자리를 배경과 자연스럽게 이어 검정 바탕과의 수직 경계를 없앱니다.
+   (오른쪽 배치/contain/크기는 아래에서 유지. 모바일·다른 분류는 영향 없음) */
+@media (min-width: 760px) {
+  #home-view > .home-banner::before {
+    width: min(var(--compact-photo-width), calc((var(--compact-home-h) - 2px) * 3));
+    -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.22) 12%,
+      rgba(0, 0, 0, 0.72) 26%,
+      #000 38%);
+    mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.22) 12%,
+      rgba(0, 0, 0, 0.72) 26%,
+      #000 38%);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+/* 분류 사진: 760px+ 공통 오른쪽 끝 정렬(무자르기 유지) */
+#browse-shell .hero.hero-compact .hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: right center;
+  filter: none;
+}
+
+/* ---- 왼쪽 카피 위로 자연스럽게 이어지는 그라디언트(사진 가장자리 연결) ---- */
+#home-view > .home-banner::after,
+#browse-shell .hero.hero-compact .hero-art::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg,
+    #111215 0%,
+    #111215 30%,
+    #111215e6 42%,
+    #11121566 50%,
+    transparent 60%);
+  pointer-events: none;
+}
+
+#browse-shell .hero.hero-compact .hero-art::after {
+  background: linear-gradient(90deg,
+    #111215 0%,
+    #111215d9 18%,
+    #11121555 40%,
+    transparent 55%);
+}
+
+/* ---- 왼쪽 카피 영역: 텍스트 계층/여백 ---- */
+#home-view .home-banner-copy,
+#browse-shell .hero.hero-compact .hero-panel {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  align-items: start;
+  justify-self: start;
+  grid-column: 1;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(12px, 2vw, 22px) var(--compact-caption-pad);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+#browse-shell .hero.hero-compact .hero-panel {
+  grid-area: 1 / 1;
+}
+
+#home-view .home-banner-copy {
+  grid-template-columns: minmax(0, 1fr); /* CTA가 본문 아래로 오도록 단일 열 */
+}
+
+#home-view .home-banner-eyebrow,
+#home-view .home-banner-caption,
+#browse-shell .hero.hero-compact .hero-art-caption {
+  display: none;
+}
+
+#home-view .home-banner-title,
+#browse-shell .hero.hero-compact .hero-panel-label {
+  display: block;
+  margin: 0;
+  color: #f4e5c5;
+  font-size: clamp(19px, 1.5vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+#home-view .home-banner-text,
+#browse-shell .hero.hero-compact .hero-panel-text {
+  display: block;
+  max-width: 46ch;
+  margin: 0;
+  color: #eee9df;
+  font-size: clamp(12.5px, 0.95vw, 15px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* 홈 CTA: 제목·설명 '밑으로' 이동 */
+#home-view .home-banner-cta {
+  grid-column: 1;
+  grid-row: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+#home-view .home-banner-cta .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+#home-view .home-banner-cta .cta-ghost {
+  color: #f4e5c5;
+  background: #1112159c;
+}
+
+/* ---- 1024px 부근: 약 150~160px 로 자연 축소(clamp가 처리), 비율 유지 보강 ---- */
+@media (min-width: 760px) and (max-width: 1280px) {
+  :root {
+    --compact-home-h: 158px;
+    --compact-topic-h: 152px;
+    --compact-photo-width: 56%;
+  }
+}
+
+/* =====================================================================
+ * ≤759px: 사진과 문구가 겹치지 않게 위아래 배치(사진 위 / 문구 아래).
+ *          3:1 원본 비율을 살린 높이 + CTA 공간 확보 + 가로 넘침 0.
+ * ===================================================================== */
+@media (max-width: 759px) {
+  :root {
+    /* 3:1 비율이 살아나도록 세로로 충분히(사진 높이 + 문구 높이) */
+    --compact-home-h: auto;
+    --compact-topic-h: auto;
+    --compact-photo-width: 100%;
+  }
+
+  #home-view > .home-banner,
+  #browse-shell .hero.hero-compact {
+    grid-template-columns: minmax(0, 1fr); /* 단일 열 */
+    grid-template-rows: auto auto;
+    min-height: 0;
+    height: auto;
+    align-items: start;
+  }
+
+  /* 사진: 위쪽 전체 폭, 원본 비율(3:1) 유지, 무자르기 */
+  #home-view > .home-banner::before,
+  #browse-shell .hero.hero-compact .hero-art {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    grid-area: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 1;
+    max-height: 46vw;
+  }
+  #home-view > .home-banner::before {
+    background-position: center center;
+  }
+  #browse-shell .hero.hero-compact .hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  #home-view > .home-banner::after,
+  #browse-shell .hero.hero-compact .hero-art::after {
+    display: none;
+  }
+
+  /* 문구: 사진 아래, 겹치지 않게 */
+  #home-view .home-banner-copy,
+  #browse-shell .hero.hero-compact .hero-panel {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 12px 16px 14px;
+    background: none;
+  }
+
+  #home-view .home-banner-copy { grid-template-columns: minmax(0, 1fr); }
+  #home-view .home-banner-cta { grid-column: 1; grid-row: auto; margin-top: 8px; }
+
+  #home-view .home-banner-title,
+  #browse-shell .hero.hero-compact .hero-panel-label {
+    font-size: clamp(19px, 5vw, 23px);
+  }
+  #home-view .home-banner-text,
+  #browse-shell .hero.hero-compact .hero-panel-text {
+    font-size: 13px;
+    max-width: none;
+  }
+
+  /* 가로 넘침 방지 */
+  #home-view > .home-banner,
+  #browse-shell .hero.hero-compact {
+    overflow-x: hidden;
+  }
+}
+
+/* =====================================================================
+ * 페스티벌 배너 전용(760px+): 사진을 오른쪽 끝에 붙이고
+ * 왼쪽 그림자 그라데이션으로 부드럽게 연결. 모바일(≤759px)은 기존 동작 유지.
+ * ===================================================================== */
+@media (min-width: 760px) {
+  body[data-major="페스티벌"] #browse-shell .hero.hero-compact .hero-art {
+    /* 3:1 실사진 폭으로 좁힘: 배너 높이 기준 (높이-2px)*3, 단 사진 영역 폭을 넘지 않게.
+       inset: 0 0 0 auto 를 그대로 두어 오른쪽 끝에 붙습니다. */
+    width: min(var(--compact-photo-width), calc((var(--compact-topic-h) - 2px) * 3));
+  }
+
+  body[data-major="페스티벌"] #browse-shell .hero.hero-compact .hero-art img {
+    object-position: right center;
+    object-fit: contain;
+  }
+
+  /* 왼쪽만 희미하게: 0% #111215 → 35% transparent */
+  body[data-major="페스티벌"] #browse-shell .hero.hero-compact .hero-art::after {
+    background: linear-gradient(90deg,
+      #111215 0%,
+      #11121500 35%);
+  }
+}

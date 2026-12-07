@@ -1,0 +1,65 @@
+
+
+/* Keep the date and region controls beside the status filters when space allows. */
+.browse-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 12px;
+}
+
+.browse-toolbar > #browse-status-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.browse-toolbar > #browse-nol-filters {
+  display: contents;
+}
+
+.browse-toolbar .nol-filter-note {
+  flex-basis: 100%;
+}
+
+.browse-col-right {
+  min-width: 0;
+}
+
+.browse-col-right > .detail-section {
+  margin: 0 0 12px;
+}
+
+@media (min-width: 1100px) {
+  .browse-columns:has(#event-summary-area:not(:empty)) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(14px, 1.25vw, 24px);
+    align-items: start;
+  }
+
+  .browse-col-left {
+    min-width: 0;
+    position: sticky;
+    top: var(--guide-header-offset, 110px);
+    max-height: calc(100dvh - var(--guide-header-offset, 110px) - 18px);
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .browse-col-left:has(> #event-summary-area:empty) {
+    display: none;
+  }
+}
+
+.browse-col-right > #event-list {
+  margin-top: 0;
+}
+
+.browse-columns :is(.summary-title, .summary-meta, .card-title, .detail) {
+  overflow-wrap: anywhere;
+}
+

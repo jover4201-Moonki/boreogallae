@@ -1,0 +1,69 @@
+
+/* Leave more room for the event list on desktop. */
+@media (min-width: 760px) {
+  #browse-shell:not([hidden]) {
+    grid-template-columns: clamp(170px, 14vw, 208px) minmax(0, 1fr);
+    column-gap: clamp(16px, 1.6vw, 28px);
+  }
+
+  #browse-shell .sidebar {
+    min-width: 0;
+  }
+
+  #browse-shell .sidebar :is(.filter-btn, .sidebar-count) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}
+
+/* Align the official poster with the information with the event information. */
+@media (min-width: 1100px) {
+  #event-list .event-poster-card:not(.event-poster-fallback) {
+    position: relative;
+    align-self: stretch;
+    width: clamp(185px, 15.5vw, 220px);
+    max-width: 38%;
+    min-height: 250px;
+  }
+
+  #event-list .event-poster-card:not(.event-poster-fallback) img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+
+#event-list .poster-link {
+  display: block;
+  border-radius: inherit;
+}
+
+#event-list .card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+#event-list .card-title-link:hover,
+#event-list .card-title-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#event-list .card-title-link:focus-visible,
+#event-list .event-poster-card:has(.poster-link:focus-visible) {
+  outline: 2px solid var(--focus, var(--accent));
+  outline-offset: 3px;
+}
+
+@media (min-width: 1100px) {
+  #event-list .event-poster-card:not(.event-poster-fallback) .poster-link {
+    position: absolute;
+    inset: 0;
+  }
+}
+

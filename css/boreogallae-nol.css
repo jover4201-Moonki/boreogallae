@@ -1,0 +1,193 @@
+
+/* boreogallae-nol.css
+   '보러갈래' NOL 개선안(2026-11-30) — 새 필터/일정/요약 UI 반응형 스타일.
+
+   로드 순서: styles.css, luxury-theme.css 뒤에 로드합니다(색·글꼴은 기존 변수 상속).
+   기존 토큰이 없어도 동작하도록 기본값(fallback)을 함께 둡니다.
+   360px 폭에서 가로 넘침이 없도록 wrap/스크롤을 사용합니다.
+*/
+
+/* ---- 공통 필터 바 ---- */
+.nol-filter-bar,
+.home-filter-bar,
+.browse-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  max-width: 100%;
+}
+
+/* 기존 상태 칩(home-status-chip)을 재사용하되, 새 바 안에서만 최소 폭을 둡니다. */
+.nol-date-bar .home-status-chip {
+  border: 1px solid var(--line, #d8d2c4);
+  background: var(--surface, #fff);
+  color: var(--ink, #1f1b16);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nol-date-bar .home-status-chip.is-active {
+  border-color: var(--accent, #b8860b);
+  background: var(--accent-soft, rgba(184, 134, 11, 0.12));
+  font-weight: 600;
+}
+.nol-date-bar .home-status-chip:focus-visible {
+  outline: 2px solid var(--accent, #b8860b);
+  outline-offset: 2px;
+}
+
+/* ---- 기간 입력 ---- */
+.period-inputs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.period-input {
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  max-width: 46vw;
+}
+
+/* ---- 지역 선택 ---- */
+.region-select-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+.region-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-soft, #4a443c);
+}
+.region-select {
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 13px;
+  max-width: 46vw;
+}
+
+/* ---- 다가오는 일정 블록 ---- */
+.nol-schedule-alerts {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.home-schedule-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.home-schedule-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px dashed var(--line, #e4ded2);
+}
+.home-schedule-item:first-child {
+  border-top: 0;
+}
+.home-schedule-label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--accent-ink, #7a5a00);
+  white-space: nowrap;
+}
+.home-schedule-item a {
+  font-size: 13px;
+  color: var(--ink, #1f1b16);
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+/* ---- 카드/상세의 일정 목록 ---- */
+.card-schedule,
+.card-summary-facts,
+.summary-fact-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 3px;
+}
+.card-schedule li,
+.card-summary-facts li,
+.summary-fact-list li {
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.card-summary-facts li,
+.summary-fact-list li {
+  color: var(--ink-soft, #4a443c);
+}
+
+/* ---- 상세 상단 요약 박스 ---- */
+.detail-summary-facts {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #d8d2c4);
+  border-radius: 12px;
+  background: var(--surface-soft, #faf8f3);
+}
+.detail-summary-facts-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.detail-summary-link {
+  margin: 6px 0 0;
+}
+
+/* ---- 오픈런 안내(과거 시작일을 관람 일정처럼 쓰지 않음) ---- */
+.card-openrun-sub {
+  font-weight: 600;
+  color: var(--accent-ink, #7a5a00);
+}
+
+/* ---- 필터 안내 문구 ---- */
+.nol-filter-note {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-soft, #4a443c);
+  margin: 2px 0 0;
+}
+
+/* ---- 360px 대응: 넘침 방지 ---- */
+@media (max-width: 420px) {
+  .home-filter-bar,
+  .browse-filter-bar {
+    gap: 5px;
+  }
+  .nol-date-bar .home-status-chip {
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+  .period-input,
+  .region-select {
+    max-width: 100%;
+  }
+  .home-schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
